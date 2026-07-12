@@ -1,0 +1,13 @@
+const express = require("express");
+const router = express.Router();
+const patientController = require("../controllers/patientController");
+const registrationController = require("../controllers/registrationController");
+const { protect } = require("../middleware/authMiddleware");
+router.get("/", protect, patientController.index);
+router.post("/", protect, patientController.store);
+router.post("/registrations", protect, registrationController.store);
+router.get("/:id/last-registration", protect, registrationController.lastRegistrationBYPatient);
+router.get("/:id", protect, patientController.show);
+router.put("/:id", protect, patientController.update);
+router.delete("/:id", protect, patientController.destroy);
+module.exports = router;
